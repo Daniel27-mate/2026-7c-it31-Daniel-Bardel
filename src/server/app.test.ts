@@ -87,4 +87,10 @@ describe('API', () => {
 
     expect(res.status).toBe(404)
   })
+
+  it('DELETE /api/items/:id liefert 400 für eine nicht numerische ID', async () => {
+    const res = await app().request('/api/items/abc', { method: 'DELETE' })
+
+    expect(res.status).toBe(400)
+  })
 })
