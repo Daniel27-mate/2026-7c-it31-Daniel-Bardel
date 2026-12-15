@@ -36,6 +36,9 @@ export function createApp(store: Store) {
   // DELETE /api/items/:id -> Eintrag löschen (204 ohne Inhalt), 404 wenn unbekannt
   app.delete('/api/items/:id', async (c) => {
     const id = Number(c.req.param('id'))
+    if (!Number.isInteger(id) || id <= 0) {
+      return c.json({ error: 'Ungültige Eingabe' }, 400)
+    }
     const removed = await store.remove(id)
     if (!removed) return c.json({ error: 'Eintrag nicht gefunden' }, 404)
     return c.body(null, 204)
